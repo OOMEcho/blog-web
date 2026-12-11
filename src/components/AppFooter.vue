@@ -6,6 +6,12 @@
           <span>© 2020-{{ currentYear }}</span>
           <span class="dot">·</span>
           <span>{{ siteFooter || '记录与分享，保持热爱' }}</span>
+          <span class="dot" aria-hidden="true">·</span>
+          <a
+            :href="rssUrl"
+            type="application/rss+xml"
+            class="rss-link"
+          >RSS 订阅</a>
         </p>
 
         <p class="footer-line">
@@ -47,6 +53,8 @@
 </template>
 
 <script>
+import { rssFeedUrl } from '../api/blog'
+
 export default {
   name: 'AppFooter',
   data () {
@@ -63,6 +71,9 @@ export default {
     },
     siteFooter () {
       return (this.configMap.site_footer || '').trim()
+    },
+    rssUrl () {
+      return rssFeedUrl()
     },
     icpNumber () {
       return (this.configMap.site_record_number || '').trim()
@@ -149,6 +160,13 @@ export default {
 
     &:hover {
       color: #ffffff;
+      text-decoration: underline;
+    }
+
+    &.rss-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 24px;
       text-decoration: underline;
     }
   }

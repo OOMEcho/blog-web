@@ -18,6 +18,13 @@ export function searchArticles (params) {
   return request.get('/blog/search', { params })
 }
 
+// ========== RSS 订阅 ==========
+
+export function rssFeedUrl () {
+  const base = (request.defaults.baseURL || '').replace(/\/$/, '')
+  return `${base}/blog/rss.xml`
+}
+
 // ========== 分类 / 标签 ==========
 
 export function getCategories () {
